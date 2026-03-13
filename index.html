@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alan Benefits Calculator — Canada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --teal:#007A76;
+  --teal-dark:#005F5C;
+  --teal-light:#E8F5F4;
+  --teal-mid:#B8DCDA;
+  --dark:#111827;
+  --mid:#4B5563;
+  --light:#9CA3AF;
+  --lighter:#F3F4F6;
+  --white:#ffffff;
+  --red:#DC2626;
+  --green:#059669;
+  --radius:12px;
+  --shadow:0 4px 24px rgba(0,122,118,0.10);
+  --shadow-lg:0 8px 40px rgba(0,122,118,0.15);
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#F0FAF9 0%,#ffffff 50%,#F0FAF9 100%);
+  min-height:100vh;
+  color:var(--dark);
+  padding:0 0 60px;
+}
+
+/* ── NAV ── */
+nav{
+  background:var(--white);
+  border-bottom:1px solid var(--teal-mid);
+  padding:0 32px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 1px 12px rgba(0,0,0,0.06);
+}
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:1.1rem;
+  color:var(--teal);
+  letter-spacing:-0.3px;
+}
+.nav-logo span{
+  width:32px;height:32px;
+  background:var(--teal);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-weight:800;font-size:0.9rem;
+}
+.nav-tag{
+  font-size:0.75rem;
+  color:var(--light);
+  font-weight:400;
+}
+
+/* ── HERO ── */
+.hero{
+  max-width:760px;
+  margin:52px auto 0;
+  padding:0 24px;
+  text-align:center;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--teal-light);
+  color:var(--teal);
+  font-size:0.72rem;
+  font-weight:600;
+  padding:5px 12px;
+  border-radius:20px;
+  margin-bottom:18px;
+  letter-spacing:0.3px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:2.2rem;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-0.5px;
+  color:var(--dark);
+  margin-bottom:14px;
+}
+.hero h1 em{
+  color:var(--teal);
+  font-style:normal;
+}
+.hero p{
+  font-size:1rem;
+  color:var(--mid);
+  line-height:1.65;
+  max-width:560px;
+  margin:0 auto 32px;
+}
+
+/* ── STATS ROW ── */
+.stats{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:44px;
+}
+.stat{
+  background:var(--white);
+  border:1px solid var(--teal-mid);
+  border-radius:10px;
+  padding:12px 20px;
+  text-align:center;
+  min-width:140px;
+}
+.stat-num{
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--teal);
+  line-height:1;
+  margin-bottom:4px;
+}
+.stat-label{
+  font-size:0.7rem;
+  color:var(--light);
+  text-transform:uppercase;
+  letter-spacing:0.4px;
+  font-weight:500;
+}
+
+/* ── CARD ── */
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid rgba(0,122,118,0.10);
+  overflow:hidden;
+}
+
+/* ── MAIN LAYOUT ── */
+.main{
+  max-width:900px;
+  margin:0 auto;
+  padding:0 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+@media(max-width:680px){
+  .main{grid-template-columns:1fr;}
+  .hero h1{font-size:1.6rem;}
+}
+
+/* ── FORM CARD ── */
+.form-card{
+  padding:28px;
+}
+.form-card h2{
+  font-size:1rem;
+  font-weight:600;
+  color:var(--dark);
+  margin-bottom:22px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.form-card h2::before{
+  content:'';
+  width:4px;height:18px;
+  background:var(--teal);
+  border-radius:2px;
+  display:inline-block;
+}
+
+.field{margin-bottom:18px;}
+label{
+  display:block;
+  font-size:0.8rem;
+  font-weight:600;
+  color:var(--mid);
+  margin-bottom:6px;
+  letter-spacing:0.2px;
+}
+label .hint{
+  font-weight:400;
+  color:var(--light);
+  font-size:0.75rem;
+}
+
+input[type=number], select{
+  width:100%;
+  padding:11px 14px;
+  border:1.5px solid #E5E7EB;
+  border-radius:8px;
+  font-size:0.9rem;
+  font-family:'Inter',sans-serif;
+  color:var(--dark);
+  background:var(--white);
+  transition:border-color 0.2s, box-shadow 0.2s;
+  appearance:none;
+  -webkit-appearance:none;
+}
+input[type=number]:focus, select:focus{
+  outline:none;
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(0,122,118,0.10);
+}
+
+.range-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.range-row input[type=range]{
+  flex:1;
+  accent-color:var(--teal);
+  height:4px;
+  cursor:pointer;
+}
+.range-val{
+  font-size:0.9rem;
+  font-weight:600;
+  color:var(--teal);
+  min-width:40px;
+  text-align:right;
+}
+
+.calc-btn{
+  width:100%;
+  padding:13px;
+  background:var(--teal);
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:0.95rem;
+  font-weight:600;
+  font-family:'Inter',sans-serif;
+  cursor:pointer;
+  transition:background 0.2s, transform 0.1s, box-shadow 0.2s;
+  margin-top:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 2px 12px rgba(0,122,118,0.25);
+}
+.calc-btn:hover{background:var(--teal-dark);box-shadow:0 4px 18px rgba(0,122,118,0.35);}
+.calc-btn:active{transform:scale(0.98);}
+.calc-btn:disabled{background:var(--light);cursor:not-allowed;box-shadow:none;}
+
+.calc-btn .spinner{
+  width:16px;height:16px;
+  border:2px solid rgba(255,255,255,0.3);
+  border-top-color:white;
+  border-radius:50%;
+  animation:spin 0.7s linear infinite;
+  display:none;
+}
+.calc-btn.loading .spinner{display:block;}
+.calc-btn.loading .btn-text{display:none;}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── RESULTS CARD ── */
+.results-card{
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.results-card h2{
+  font-size:1rem;
+  font-weight:600;
+  color:var(--dark);
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.results-card h2::before{
+  content:'';
+  width:4px;height:18px;
+  background:var(--teal);
+  border-radius:2px;
+  display:inline-block;
+}
+
+.placeholder{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px 0;
+  color:var(--light);
+  gap:12px;
+}
+.placeholder-icon{
+  font-size:2.2rem;
+  opacity:0.5;
+}
+.placeholder p{font-size:0.85rem;line-height:1.5;}
+
+/* Comparison bars */
+.compare-row{margin-bottom:16px;}
+.compare-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:5px;
+}
+.compare-label span{font-size:0.78rem;font-weight:500;color:var(--mid);}
+.compare-label strong{font-size:0.88rem;font-weight:700;}
+.compare-label .alan-price{color:var(--teal);}
+.compare-label .legacy-price{color:var(--red);}
+
+.bar-track{
+  height:10px;
+  background:var(--lighter);
+  border-radius:6px;
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  border-radius:6px;
+  transition:width 1s cubic-bezier(0.4,0,0.2,1);
+}
+.bar-alan{background:linear-gradient(90deg,var(--teal),#00A09B);}
+.bar-legacy{background:linear-gradient(90deg,#F87171,#DC2626);}
+
+/* Savings badge */
+.savings-badge{
+  background:linear-gradient(135deg,var(--teal-light),#D1F5F3);
+  border:1.5px solid var(--teal-mid);
+  border-radius:10px;
+  padding:14px 18px;
+  margin:16px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.savings-badge .s-label{font-size:0.78rem;color:var(--teal);font-weight:600;}
+.savings-badge .s-amount{font-size:1.4rem;font-weight:700;color:var(--teal);}
+.savings-badge .s-sub{font-size:0.7rem;color:var(--mid);}
+
+/* AI summary */
+.ai-box{
+  background:var(--lighter);
+  border-radius:10px;
+  padding:16px;
+  margin-top:4px;
+  flex:1;
+}
+.ai-box-header{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-bottom:10px;
+}
+.ai-chip{
+  background:var(--teal);
+  color:white;
+  font-size:0.65rem;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:20px;
+  letter-spacing:0.3px;
+  text-transform:uppercase;
+}
+.ai-box-header span{font-size:0.78rem;font-weight:600;color:var(--mid);}
+.ai-text{
+  font-size:0.84rem;
+  line-height:1.65;
+  color:var(--dark);
+  min-height:80px;
+}
+.ai-text .cursor{
+  display:inline-block;
+  width:2px;height:14px;
+  background:var(--teal);
+  margin-left:1px;
+  vertical-align:middle;
+  animation:blink 0.8s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── FEATURES SECTION ── */
+.features{
+  max-width:900px;
+  margin:32px auto 0;
+  padding:0 24px;
+}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+@media(max-width:680px){.features-grid{grid-template-columns:1fr;}}
+
+.feature-item{
+  background:var(--white);
+  border:1px solid rgba(0,122,118,0.10);
+  border-radius:10px;
+  padding:18px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.feature-icon{
+  width:36px;height:36px;
+  background:var(--teal-light);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+  flex-shrink:0;
+}
+.feature-item h3{font-size:0.82rem;font-weight:600;margin-bottom:3px;}
+.feature-item p{font-size:0.76rem;color:var(--mid);line-height:1.5;}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;
+  margin-top:48px;
+  font-size:0.75rem;
+  color:var(--light);
+  padding:0 24px;
+}
+footer a{color:var(--teal);text-decoration:none;}
+
+/* Error state */
+.error-msg{
+  font-size:0.78rem;
+  color:var(--red);
+  margin-top:6px;
+  display:none;
+}
+
+/* Animate in */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.results-content{animation:fadeUp 0.4s ease forwards;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>A</span>
+    Alan Canada
+  </div>
+  <div class="nav-tag">Benefits Calculator · Built by Rehan Tinani</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🇨🇦 Canada's Newest Health Insurer</div>
+  <h1>See how much your team could<br/>save with <em>Alan</em></h1>
+  <p>Canada hasn't had a new health insurer in nearly 70 years. Alan charges half the fees of legacy carriers — find out what that means for your company.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">1M+</div>
+      <div class="stat-label">Members globally</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">35,000+</div>
+      <div class="stat-label">Companies served</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">15%</div>
+      <div class="stat-label">Alan's fee rate</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">~30%</div>
+      <div class="stat-label">Legacy carrier avg fee</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- FORM -->
+  <div class="card form-card">
+    <h2>Your Company Details</h2>
+
+    <div class="field">
+      <label>Number of employees <span class="hint">(receiving benefits)</span></label>
+      <div class="range-row">
+        <input type="range" id="empRange" min="5" max="500" value="25" oninput="syncRange(this)"/>
+        <div class="range-val" id="empVal">25</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Current monthly spend per employee <span class="hint">(CAD)</span></label>
+      <input type="number" id="currentSpend" placeholder="e.g. 280" min="50" max="1000" value="280"/>
+      <div class="error-msg" id="spendErr">Please enter a valid amount (e.g. 150–500)</div>
+    </div>
+
+    <div class="field">
+      <label>Industry <span class="hint">(helps tailor the analysis)</span></label>
+      <select id="industry">
+        <option value="tech">Technology / SaaS</option>
+        <option value="health">Health Tech / Biotech</option>
+        <option value="finance">Finance / Insurtech</option>
+        <option value="professional">Professional Services</option>
+        <option value="retail">Retail / Consumer</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Province</label>
+      <select id="province">
+        <option value="ON">Ontario</option>
+        <option value="BC">British Columbia</option>
+        <option value="AB">Alberta</option>
+        <option value="QC">Quebec</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <button class="calc-btn" id="calcBtn" onclick="calculate()">
+      <span class="btn-text">Calculate My Savings</span>
+      <div class="spinner"></div>
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card results-card" id="resultsCard">
+    <h2>Cost Comparison</h2>
+    <div class="placeholder" id="placeholder">
+      <div class="placeholder-icon">📊</div>
+      <p>Enter your details and click<br/><strong>Calculate My Savings</strong> to see your<br/>personalised cost breakdown.</p>
+    </div>
+    <div id="resultsContent" style="display:none"></div>
+  </div>
+
+</div>
+
+<!-- FEATURES -->
+<div class="features" style="margin-top:28px;">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">⚡</div>
+      <div>
+        <h3>Set up in minutes</h3>
+        <p>No brokers, no phone calls, no paper forms. Buy and manage group insurance entirely online.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📱</div>
+      <div>
+        <h3>Claims in the app</h3>
+        <p>Employees submit claims, chat with doctors, and track coverage — all from one mobile app.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔓</div>
+      <div>
+        <h3>No lock-in contracts</h3>
+        <p>No multi-year commitments. Alan earns your business every month through product quality.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Built by <a href="https://linkedin.com/in/rehan-tinani">Rehan Tinani</a> · Alan Summer Internship Application · 2026 &nbsp;·&nbsp; Estimates based on Alan's published 15% fee rate vs. Canadian industry average ~30%. Not financial advice.</p>
+</footer>
+
+<script>
+// ── Sync range slider ──────────────────────────────────────────────────
+function syncRange(el) {
+  document.getElementById('empVal').textContent = el.value;
+}
+
+// ── Main calculate function ────────────────────────────────────────────
+async function calculate() {
+  const employees    = parseInt(document.getElementById('empRange').value);
+  const currentSpend = parseFloat(document.getElementById('currentSpend').value);
+  const industry     = document.getElementById('industry').value;
+  const province     = document.getElementById('province').value;
+  const errEl        = document.getElementById('spendErr');
+
+  // Validate
+  if (!currentSpend || currentSpend < 50 || currentSpend > 1500) {
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  // Alan's fee is 15%, incumbents avg ~30%
+  // currentSpend is what they pay now (which includes legacy fees baked in)
+  // We reverse-engineer the "pure coverage cost" and apply Alan's lower fee
+  const legacyFeeRate = 0.30;
+  const alanFeeRate   = 0.15;
+
+  const legacyMonthlyPerPerson  = currentSpend;
+  const coverageCost            = currentSpend / (1 + legacyFeeRate);
+  const alanMonthlyPerPerson    = coverageCost * (1 + alanFeeRate);
+
+  const legacyMonthlyTotal = legacyMonthlyPerPerson * employees;
+  const alanMonthlyTotal   = alanMonthlyPerPerson   * employees;
+  const monthlySaving      = legacyMonthlyTotal - alanMonthlyTotal;
+  const annualSaving        = monthlySaving * 12;
+
+  // Bar widths (alan is always smaller)
+  const maxVal   = legacyMonthlyTotal;
+  const alanPct  = Math.round((alanMonthlyTotal  / maxVal) * 100);
+  const legPct   = 100;
+
+  // Show loading
+  const btn = document.getElementById('calcBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  // Build results HTML
+  const fmt = (n) => n.toLocaleString('en-CA', {style:'currency', currency:'CAD', maximumFractionDigits:0});
+
+  document.getElementById('placeholder').style.display = 'none';
+  const content = document.getElementById('resultsContent');
+  content.style.display = 'block';
+  content.innerHTML = `
+    <div class="results-content">
+      <div class="compare-row">
+        <div class="compare-label">
+          <span>🏛️ Legacy Carrier (current)</span>
+          <strong class="legacy-price">${fmt(legacyMonthlyPerPerson)}/mo per person</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill bar-legacy" id="barLegacy" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">
+          <span>✅ Alan Canada</span>
+          <strong class="alan-price">${fmt(alanMonthlyPerPerson)}/mo per person</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill bar-alan" id="barAlan" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="savings-badge">
+        <div>
+          <div class="s-label">ESTIMATED ANNUAL SAVINGS</div>
+          <div class="s-sub">For ${employees} employees · ${province}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="s-amount">${fmt(annualSaving)}</div>
+          <div class="s-sub">${fmt(monthlySaving)}/month</div>
+        </div>
+      </div>
+
+      <div class="ai-box">
+        <div class="ai-box-header">
+          <div class="ai-chip">AI Analysis</div>
+          <span>Powered by Claude</span>
+        </div>
+        <div class="ai-text" id="aiText"><span class="cursor"></span></div>
+      </div>
+    </div>`;
+
+  // Animate bars
+  setTimeout(() => {
+    document.getElementById('barLegacy').style.width = legPct + '%';
+    document.getElementById('barAlan').style.width   = alanPct + '%';
+  }, 100);
+
+  // Call Claude API for analysis
+  await streamAIAnalysis(employees, currentSpend, alanMonthlyPerPerson, monthlySaving, annualSaving, industry, province);
+
+  btn.classList.remove('loading');
+  btn.disabled = false;
+}
+
+// ── Claude API stream ──────────────────────────────────────────────────
+async function streamAIAnalysis(employees, legacy, alanPer, monthly, annual, industry, province) {
+  const industryLabels = {
+    tech:'technology/SaaS', health:'health tech/biotech', finance:'finance/insurtech',
+    professional:'professional services', retail:'retail/consumer', other:'their industry'
+  };
+  const provLabels = {ON:'Ontario', BC:'British Columbia', AB:'Alberta', QC:'Quebec', other:'Canada'};
+
+  const prompt = `You are an employee benefits advisor. A ${industryLabels[industry]} company in ${provLabels[province]} with ${employees} employees currently pays CAD $${legacy.toFixed(0)} per person per month for group health benefits with a legacy carrier. Alan Canada offers the same coverage at roughly CAD $${alanPer.toFixed(0)} per person per month, saving them CAD $${monthly.toFixed(0)} per month (CAD $${annual.toFixed(0)} per year).
+
+Write 3 short, punchy sentences (no bullet points, no headers) aimed at a founder or HR lead explaining: (1) what this saving means in practical terms for a ${industryLabels[industry]} company of this size, (2) one operational advantage of Alan beyond cost (app-based claims, no broker, no lock-in), and (3) one sentence on why now is a good time to switch. Be direct and specific. Do not use generic phrases like "significant savings" or "game-changer". Max 90 words.`;
+
+  const aiTextEl = document.getElementById('aiText');
+  aiTextEl.innerHTML = '<span class="cursor"></span>';
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        stream: true,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let fullText = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = decoder.decode(value);
+      const lines = chunk.split('\n').filter(l => l.startsWith('data: '));
+      for (const line of lines) {
+        try {
+          const data = JSON.parse(line.slice(6));
+          if (data.type === 'content_block_delta' && data.delta?.text) {
+            fullText += data.delta.text;
+            aiTextEl.innerHTML = fullText + '<span class="cursor"></span>';
+          }
+          if (data.type === 'message_stop') {
+            aiTextEl.innerHTML = fullText;
+          }
+        } catch(e) {}
+      }
+    }
+  } catch(err) {
+    // Fallback if API unavailable
+    const fallbacks = {
+      tech: `For a ${employees}-person tech team, redirecting CAD $${Math.round(annual/1000)}K annually from insurance overhead into engineering or product budget is a meaningful reallocation. Alan replaces broker calls and paper forms with an app employees actually use — claims are submitted in under two minutes. With Alan now licensed across all Canadian provinces and no multi-year lock-in required, switching carries minimal risk and immediate return.`,
+      health: `A ${employees}-person health tech company saving CAD $${Math.round(annual/1000)}K per year on benefits is a direct improvement to runway or headcount capacity. Alan's app gives employees real-time access to claims, virtual doctors, and coverage details — the kind of experience a health-forward team expects. There has never been more momentum to move: Alan is the first new Canadian health insurer in nearly 70 years, and early adopters set the standard.`,
+      default: `For ${employees} employees, CAD $${Math.round(annual/1000)}K in annual savings is real budget — equivalent to a meaningful investment in team or infrastructure. Alan removes every friction point from group benefits: no broker, no paper forms, no lock-in contracts, and claims handled entirely through the app. Canada's benefits market has seen almost no new competition in 70 years; switching to Alan now gives your team a materially better product at lower cost.`
+    };
+    aiTextEl.innerHTML = fallbacks[industry] || fallbacks.default;
+  }
+}
+</script>
+</body>
+</html>
